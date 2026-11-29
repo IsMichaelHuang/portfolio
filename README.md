@@ -204,7 +204,7 @@ Everything is defined through CSS custom properties in `index.css`:
 | `--font-body` | Source Serif 4, then the OS serif |
 | `--text-meta` | 16px: nav, links, role, period, units |
 | `--text-body` | 18px: prose, bullets, descriptions |
-| `--text-lead` | 22px: h3 and h4, takeaway, first About paragraph |
+| `--text-lead` | 22px: h3, h4, takeaway, first About paragraph, row captions |
 | `--text-heading` | 28px: the h1, the Contact h2, phone h2s |
 | `--text-statement` | Fluid: hero caption, email link, content h2s |
 
@@ -227,7 +227,7 @@ a hairline. From 720px the bullet markers hang in the column gap, so
 the text starts at the title's left edge. A row figure
 fills its column: `figureWidth` gives its width in digit widths as
 `--w`, so a short figure renders larger than a long one (3.5rem to
-10.5rem). Its caption is 18px at weight 500. Skills are a `<dl>`
+10.5rem). Its caption is 22px at weight 500. Skills are a `<dl>`
 with an `8rem` label column from 480px and the same `--row-cols` /
 `--row-gap` from 720px, so every right-hand column shares one left
 edge.
