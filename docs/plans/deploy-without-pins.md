@@ -64,8 +64,8 @@ T1 (one dev agent), files: `.github/workflows/deploy.yml`,
 `scripts/workflows.test.ts`, `README.md`.
 
 Tests to write first, in the `deploy.yml` block of
-`scripts/workflows.test.ts`. Only test 1 is red on the current file.
-Tests 2 to 4 pass today and guard the change.
+`scripts/workflows.test.ts`. Tests 1 and 2 are red on the current file.
+Tests 3 and 4 pass today and guard the change.
 
 1. The text of the "Fetch pinned repos" step (from its `- name:` to
    the next `- name:`) contains the plain string
@@ -124,3 +124,41 @@ run time in UTC.
 Rejected: an extra `::warning::` step. A failed step with
 `continue-on-error` already shows an error annotation in the run
 summary, so the extra step adds code for no new signal.
+
+## Verification
+
+The main agent read the diff and ran each check on the branch.
+
+| Check | Result |
+|-------|--------|
+| Unit tests | 175 of 175 pass (baseline 171, plus 4) |
+| Lint | pass |
+| `check:limits` | pass |
+| `deploy.yml` parses as YAML | pass |
+
+Red step seen: tests 1 and 2 failed before the workflow change.
+Test 1 failed because the step had no `continue-on-error`. Test 2
+failed because the file had no such key, so `match()` returned null.
+The plan first said test 2 passes today. That was wrong, and the
+task list above now says so. Tests 3 and 4 passed on the old file by
+design.
+
+E2E did not run locally. The change touches no page code, and CI
+runs E2E on the PR.
+
+## The four questions
+
+1. Regressions. The site and the build do not change. A scheduled run
+   behaves as before. A push or manual run with a failed fetch now
+   deploys the committed pins, where it stopped before. None found
+   beyond this intended change.
+2. Security. No new input, permission, secret or dependency. On a
+   failed fetch the script writes nothing, so the build uses the
+   reviewed committed file. The token stays in the one step. None
+   found.
+3. Efficiency. One YAML line. A second step to print a warning was
+   rejected, because the failed step already shows an annotation. No
+   action.
+4. More tests before prod. The schedule branch has only the static
+   test of the exact expression. The next push run and the next daily
+   run on GitHub are the real proof. No open action.
