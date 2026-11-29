@@ -34,11 +34,9 @@ describe("figures", () => {
         value: "~30%",
         unit: "fewer false-positive failures",
       },
-      "budget-tracker": {
-        value: "249",
-        unit: "Vitest and Supertest tests",
-      },
-      "resume-builder": { value: "61", unit: "pytest tests" },
+      "better-wealth": { value: "4,800+", unit: "Vitest tests" },
+      "second-brain": { value: "300+", unit: "pytest tests" },
+      "friend-crm": { value: "500+", unit: "automated tests" },
     });
     expect(got["light-commands"]).toBeUndefined();
     expect(heroFigure).toEqual({

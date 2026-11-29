@@ -80,46 +80,74 @@ export const hackathons: Hackathon[] = [
 
 export const featured: Featured[] = [
   {
-    id: "budget-tracker",
-    figure: { value: "249", unit: "Vitest and Supertest tests" },
-    title: "BudgetTracker",
+    id: "better-wealth",
+    figure: { value: "4,800+", unit: "Vitest tests" },
+    title: "BetterWealth",
     stack: [
       "React 19",
       "TypeScript",
       "Node.js",
       "Express",
       "PostgreSQL",
-      "JWT",
+      "Plaid",
+      "MCP",
       "Vitest",
     ],
+    period: "May 2025 — Present",
     highlights: [
-      "Built a full-stack budget management app with JWT " +
-        "authentication, expense tracking, and a visual spending " +
-        "dashboard with dark/light mode toggle",
-      "Designed a REST API with Express and PostgreSQL, enforcing " +
-        "per-user authorization on every query and zod input " +
-        "validation",
-      "Migrated the data layer from MongoDB to PostgreSQL, backed " +
-        "by **249** Vitest and Supertest tests",
+      "Built a full-stack personal finance app: budgets by " +
+        "category, net worth, debt payoff, subscriptions, savings " +
+        "goals and a card rewards picker",
+      "Connected bank accounts through the Plaid API and migrated " +
+        "the data layer from MongoDB to PostgreSQL, with per-user " +
+        "authorization and zod input validation",
+      "Built an MCP server with **12 read-only tools** so Claude " +
+        "can answer questions about my own finances",
+      "Self-hosted on a Raspberry Pi, with CodeQL scanning in CI " +
+        "and **4,800+** Vitest tests across unit, integration and " +
+        "UI suites",
     ],
   },
   {
-    id: "resume-builder",
-    figure: { value: "61", unit: "pytest tests" },
-    title: "Modular Resume Build System",
-    stack: ["Python", "LaTeX", "pytest"],
-    repoUrl: "https://github.com/IsMichaelHuang/resumeBuilder",
+    id: "second-brain",
+    figure: { value: "300+", unit: "pytest tests" },
+    title: "SecondBrain",
+    stack: ["Python", "Claude Code", "Obsidian", "Git hooks", "pytest"],
+    period: "Nov 2026 — Present",
     highlights: [
-      "Built a Python build pipeline that assembles tailored " +
-        "single-page resumes from shared LaTeX snippets and " +
-        "version-specific content, outputting compiled PDFs to a " +
-        "clean output directory",
-      "Implemented **.env secret injection** to keep personal info " +
-        "out of version control, using a custom {{PLACEHOLDER}} " +
-        "templating system with no external dependencies",
-      "Wrote **61 pytest tests** covering env loading, template " +
-        "injection, snippet assembly, document structure, and " +
-        "config integrity",
+      "Built a personal knowledge base on Andrej Karpathy's " +
+        "LLM-wiki idea: Claude writes and links the Obsidian " +
+        "pages, and each fact links back to its source page",
+      "Wrote a background worker that turns finished Claude Code " +
+        "sessions into wiki commits, running each job in a " +
+        "locked-down child process on its own branch for me to " +
+        "review, never pushing",
+      "Added a PreToolUse guard and git hooks that limit which " +
+        "files the agent may read or write, backed by **300+** " +
+        "pytest tests",
+    ],
+  },
+  {
+    id: "friend-crm",
+    figure: { value: "500+", unit: "automated tests" },
+    title: "FriendCRM",
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Express",
+      "PostgreSQL",
+      "Raspberry Pi",
+      "Tailscale",
+    ],
+    period: "Nov 2026 — Present",
+    highlights: [
+      "Built a web app that tracks the people I know and shows " +
+        "how they connect on an interactive force-directed graph",
+      "Self-hosted it on a Raspberry Pi behind Tailscale, with " +
+        "systemd services, nightly database backups and an " +
+        "encrypted off-site copy to Google Drive",
+      "Covered the API, the UI and the backup scripts with " +
+        "**500+** tests",
     ],
   },
   {
