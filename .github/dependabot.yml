@@ -14,3 +14,10 @@ updates:
     groups:
       npm:
         patterns: ["*"]
+    ignore:
+      # typescript-eslint 8.74 supports only typescript <6.1.0.
+      - dependency-name: typescript
+        versions: [">=7"]
+      # Node 24 (.nvmrc) runs the site, so its types stay on 24.
+      - dependency-name: "@types/node"
+        versions: [">=25"]
