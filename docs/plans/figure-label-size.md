@@ -35,3 +35,15 @@ grows from 18px to 22px.
 
 - A 22px label could wrap more on phones. Check the page at 375px.
 - Rollback is a revert of this one commit.
+
+## The four questions
+
+1. Regressions: a 22px label wraps sooner on narrow screens. The e2e
+   fit tests pass from 320px to 1920px, and a 375px preview shows no
+   sideways scroll. None found.
+2. Security: the change is one CSS token. It adds no input, data or
+   dependency. None found.
+3. Efficiency: the change reuses an existing token and adds no CSS.
+   None found.
+4. More tests: K3 checks the computed size in a browser, and
+   `Figure.css.test.ts` checks the rule. None needed.
