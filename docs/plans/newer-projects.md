@@ -94,3 +94,14 @@ Rejected:
 - `e2e/type.spec.ts` allowed at most eight figure sizes. Each row
   figure gets a size from its width, so the new figures make ten.
   Michael approved a cap of ten. The README line says ten.
+
+## The four questions
+
+1. Regressions: ResumeBuilder now shows under "Also on GitHub" when it
+   is pinned, because no card claims it. This is intended. The figure
+   size cap rises from eight to ten, with Michael's approval.
+2. Security: the change is static text. It names three private repos
+   but gives no URL, host name or secret. None found.
+3. Efficiency: data only, no new code. None found.
+4. More tests: the counts are floors ("4,800+", "300+", "500+"), so
+   they stay true as the repos grow. Recount before you raise them.
