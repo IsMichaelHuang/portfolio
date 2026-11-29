@@ -328,6 +328,8 @@ gh workflow enable "Deploy to GitHub Pages"
 
 Actions are pinned to commit SHAs. Dependabot opens one grouped PR a
 month for GitHub Actions and one for npm.
+The npm entry holds back `typescript` 7 and `@types/node` 25 and later.
+Each hold in `.github/dependabot.yml` has a comment that names its blocker.
 
 ## Hackathons and Projects sections
 

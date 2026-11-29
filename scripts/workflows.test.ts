@@ -106,3 +106,36 @@ describe('action pins', () => {
     }
   })
 })
+
+describe('dependabot.yml', () => {
+  const dep = read('.github/dependabot.yml')
+  // Text of one ecosystem entry: up to the next "- package-ecosystem:".
+  const entry = (eco: string) => {
+    const re = new RegExp(
+      `- package-ecosystem: ${eco}\\n(?:(?!\\s*- package-ecosystem:).*\\n?)*`,
+    )
+    const m = dep.match(re)
+    return m ? m[0] : ''
+  }
+  const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const npm = entry('npm')
+
+  it('has an npm entry', () => expect(npm).not.toBe(''))
+  it.each([
+    ['typescript', '>=7'],
+    ['@types/node', '>=25'],
+  ])('npm entry holds back %s %s with a comment', (name, range) => {
+    const re = new RegExp(
+      `^\\s*#.*\\n\\s*- dependency-name: "?${esc(name)}"?\\n` +
+        `\\s*versions: \\["${esc(range)}"\\]`,
+      'm',
+    )
+    expect(npm).toMatch(re)
+  })
+  it('npm entry has exactly two dependency-name lines', () => {
+    expect(npm.match(/dependency-name:/g)).toHaveLength(2)
+  })
+  it('github-actions entry has no ignore list', () => {
+    expect(entry('github-actions')).not.toContain('ignore:')
+  })
+})
