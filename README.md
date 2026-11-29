@@ -308,6 +308,10 @@ generated `src/data/projects.ts` are exempt, as are SHA-pinned
 runs on a push to `main`, daily at 00:00 UTC (to refresh the pinned
 repos), and on manual dispatch. Pull requests never deploy.
 
+If the pinned-repo fetch fails, a push or manual run still deploys. It
+builds with the committed `src/data/projects.ts`. The daily run fails
+instead, so a lasting problem sends an alert.
+
 `.github/workflows/ci.yml` runs lint, unit tests (which build first),
 e2e tests and the file-limit check with a read-only token. It runs on
 pull requests, and deploy calls it first: the deploy job starts only if
@@ -373,7 +377,8 @@ another user:
 - A homepage becomes the "Live" link only if it is a valid `https:`
   URL.
 - A missing token, API error, null user, or zero usable repos fails
-  the run and leaves the file untouched.
+  the script and leaves the file untouched. The deploy job then goes on
+  with the committed file, except on the daily run, which fails.
 
 Run it locally with a token that can read public data:
 
