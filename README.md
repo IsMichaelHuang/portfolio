@@ -241,7 +241,7 @@ requests; `unicode-range` makes the browser fetch only the subsets
 the page's characters need. Every text size comes from the five
 `--text-*` tokens (the nav links drop to 0.9rem below 600px so four
 fit a 320px screen); the `Figure` numerals add their own sizes, so
-at most eight distinct figure sizes render at 1280px and at most five
+at most ten distinct figure sizes render at 1280px and at most five
 sizes render outside figures.
 
 Every link in the page body and the footer is underlined at rest;

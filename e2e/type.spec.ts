@@ -29,8 +29,8 @@ test('text outside figures uses at most five sizes', async ({ page }) => {
   expect((await sizes(page, false)).length).toBeLessThanOrEqual(5)
 })
 
-test('figure numerals use at most eight sizes', async ({ page }) => {
-  expect((await sizes(page, true)).length).toBeLessThanOrEqual(8)
+test('figure numerals use at most ten sizes', async ({ page }) => {
+  expect((await sizes(page, true)).length).toBeLessThanOrEqual(10)
 })
 
 for (const width of [320, 375, 768, 1280, 1920]) {

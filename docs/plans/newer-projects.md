@@ -88,3 +88,9 @@ Rejected:
   wrote it.
 - A change to the `e2e/polish.spec.ts` hover test: pins also render
   "Code" links with the same class, so the test still finds one.
+
+## Found in verification
+
+- `e2e/type.spec.ts` allowed at most eight figure sizes. Each row
+  figure gets a size from its width, so the new figures make ten.
+  Michael approved a cap of ten. The README line says ten.
