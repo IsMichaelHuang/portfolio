@@ -64,6 +64,32 @@ describe('deploy.yml', () => {
   it('does not use npx tsx', () => {
     expect(deploy).not.toContain('npx tsx')
   })
+
+  // A failed pin refresh must not stop a push deploy. The daily run
+  // still fails, so it alerts.
+  describe('fetch pinned repos step', () => {
+    const step = deploy.match(
+      /- name: Fetch pinned repos\n(?:(?!\s*- name:).*\n?)*/,
+    )?.[0] ?? ''
+    it('continues on error except on schedule', () => {
+      expect(step).toContain(
+        "continue-on-error: ${{ github.event_name != 'schedule' }}",
+      )
+      expect(step).toContain('run: node scripts/fetch-pinned.ts')
+    })
+    it('is the only continue-on-error key', () => {
+      expect(deploy.match(/^\s*continue-on-error:/gm)).toHaveLength(1)
+    })
+    it('runs before Build', () => {
+      const d = job(deploy, 'deploy')
+      const fetch = d.indexOf('- name: Fetch pinned repos')
+      expect(fetch).toBeGreaterThan(-1)
+      expect(fetch).toBeLessThan(d.indexOf('- name: Build'))
+    })
+    it('has no job-level if that could skip a step', () => {
+      expect(job(deploy, 'deploy')).not.toMatch(/^\s*if:/m)
+    })
+  })
 })
 
 describe('action pins', () => {

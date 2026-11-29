@@ -3,8 +3,10 @@
 # =============================================================================
 #
 # Runs the CI workflow, then builds the portfolio and deploys it to GitHub
-# Pages. Fetches pinned repo data from the GitHub API at build time so the
-# Projects section stays in sync without manual edits.
+# Pages. Tries to fetch pinned repo data from the GitHub API at build time
+# so the Projects section stays in sync without manual edits. If the fetch
+# fails, push and manual runs build with the committed data. The daily run
+# fails instead, so it alerts.
 #
 # Triggers:
 #   push to main       — deploy after every merge
@@ -13,7 +15,7 @@
 #
 # Jobs:
 #   ci         — calls ci.yml (lint, build, unit, e2e, limits)
-#   deploy     — needs ci; fetch pinned repos, build, publish to Pages.
+#   deploy     — needs ci; fetch pinned repos (if it can), build, publish.
 #                The only job allowed to write to Pages.
 #   keepalive  — schedule only; keeps the schedule from being disabled
 #
@@ -74,9 +76,12 @@ jobs:
         run: npm ci
 
       # Queries the GitHub GraphQL API for pinned repos and writes them to
-      # src/data/projects.ts.
+      # src/data/projects.ts. A failed fetch leaves that file as committed,
+      # so push and manual runs still build with it. The daily run fails, so
+      # it alerts.
       - name: Fetch pinned repos
         run: node scripts/fetch-pinned.ts
+        continue-on-error: ${{ github.event_name != 'schedule' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
