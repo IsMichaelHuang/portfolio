@@ -5,13 +5,13 @@ vi.mock('../data/projects', () => ({
   projects: [
     {
       id: 'r',
-      title: 'ResumeBuilder',
-      repoUrl: 'https://github.com/IsMichaelHuang/resumeBuilder',
+      title: 'FactChecker',
+      repoUrl: 'https://github.com/IsMichaelHuang/live-fact-checker',
     },
   ],
 }))
 
-describe('Projects with every pin featured', () => {
+describe('Projects with every pin claimed', () => {
   it('omits Also on GitHub', () => {
     const { container } = render(<Projects />)
     expect(screen.queryByText('Also on GitHub')).toBeNull()

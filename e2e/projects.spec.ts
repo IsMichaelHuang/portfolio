@@ -107,8 +107,8 @@ for (const [width, left] of [
           }
         }),
       )
-    expect(rows).toHaveLength(3)
-    expect(rows.filter((r) => r.fRight !== undefined)).toHaveLength(2)
+    expect(rows).toHaveLength(4)
+    expect(rows.filter((r) => r.fRight !== undefined)).toHaveLength(3)
     for (const r of rows) {
       expect(r.sTop).toBeGreaterThanOrEqual(r.hBottom)
       if (r.fRight === undefined) continue
