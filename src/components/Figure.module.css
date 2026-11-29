@@ -70,6 +70,6 @@
 
 [data-size="row"] .unit {
   margin-top: 1rem;
-  font-size: var(--text-body);
+  font-size: var(--text-lead);
   font-weight: 500;
 }

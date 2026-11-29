@@ -171,7 +171,7 @@ test('K1 short row figures fill the column at 1280px', async ({ page }) => {
   expect(long).toBeGreaterThanOrEqual(85)
 })
 
-test('K3 a row figure caption is 18px at weight 500', async ({ page }) => {
+test('K3 a row figure caption is 22px at weight 500', async ({ page }) => {
   await open(page, 1280)
   const cap = await page
     .locator('#experience [data-figure] > span:last-child')
@@ -180,5 +180,5 @@ test('K3 a row figure caption is 18px at weight 500', async ({ page }) => {
       const c = getComputedStyle(el)
       return [c.fontSize, c.fontWeight]
     })
-  expect(cap).toEqual(['18px', '500'])
+  expect(cap).toEqual(['22px', '500'])
 })
