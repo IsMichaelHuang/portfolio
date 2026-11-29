@@ -175,4 +175,14 @@ docs and limits. They found no blockers.
 
 ## The four questions
 
-(Answered before hand-off.)
+1. Regressions: none found. Only dev tools change. Lint, 182 unit
+   tests, 158 Playwright tests and the file limits pass after a
+   clean `npm ci`. The Vite 8 dev server renders `/portfolio/` with
+   no console errors, and its 18 meta tags are single-line.
+2. Security flaws: none found. No runtime dependency changes, and
+   `npm audit` reports 0 vulnerabilities. The Dependabot holds block
+   only two majors. Patch and minor updates of both still arrive.
+3. Efficiency: none found. No code changes. The lockfile is about
+   500 lines shorter, because Vite 8 needs fewer packages.
+4. More tests: none found. The new `dependabot.yml` tests cover the
+   holds. The build, preview and dev server checks cover Vite 8.
